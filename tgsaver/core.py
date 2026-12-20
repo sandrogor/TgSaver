@@ -29,7 +29,7 @@ from telethon.tl.types import (
 from . import guard
 
 APP_NAME = "TgSaver"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.3"
 log = logging.getLogger("tgsaver")
 
 
@@ -301,6 +301,7 @@ class Service:
     # -- chats
     async def dialogs(self):
         out = []
+        log.debug("iter_dialogs start")
         async for d in self.client.iter_dialogs():
             e = d.entity
             if isinstance(e, types.User):

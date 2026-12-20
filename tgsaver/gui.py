@@ -296,14 +296,20 @@ class App(tk.Tk):
             log.warning("Сначала войдите в аккаунт")
             return
         log.info("Загрузка списка чатов…")
+        self.filter_var.set("")
         self.svc.submit(self.svc.dialogs(), self._on_dialogs)
 
     def _on_dialogs(self, res, err):
         if err:
-            log.error("Не удалось получить чаты: %s", err)
+            log.error("Не удалось получить чаты: %s: %s", type(err).__name__, err,
+                      exc_info=(type(err), err, err.__traceback__))
+            messagebox.showerror(core.APP_NAME, f"Не удалось получить список чатов:\n{type(err).__name__}: {err}\n\n"
+                                                f"Подробности: вкладка «Журнал» и файл tgsaver.log")
             return
         self.dialogs = res
         self._fill_dialogs()
+        if not res:
+            log.warning("Telegram вернул пустой список чатов")
 
     def _fill_dialogs(self):
         q = self.filter_var.get().lower().strip()

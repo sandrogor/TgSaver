@@ -31,6 +31,7 @@ ALLOWED = frozenset(
         F.PingDelayDisconnectRequest,
         F.help.GetConfigRequest,
         F.help.GetNearestDcRequest,
+        F.help.GetCdnConfigRequest,          # big files served through Telegram's CDN
         # login / logout of this app's own session
         F.auth.SendCodeRequest,
         F.auth.ResendCodeRequest,
