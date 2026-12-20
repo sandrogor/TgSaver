@@ -1,0 +1,5 @@
+telethon==1.46.0
+qrcode==8.3.1
+pillow
+sv-ttk
+pyinstaller
